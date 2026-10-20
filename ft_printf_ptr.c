@@ -6,7 +6,7 @@
 /*   By: arendo <arendo@student.42tokyo.jp>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 10:43:58 by arendo            #+#    #+#             */
-/*   Updated: 2026/10/20 14:30:04 by arendo           ###   ########.fr       */
+/*   Updated: 2026/10/20 18:15:24 by arendo           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,19 +15,19 @@
 static int	print_ptr_hex(uintptr_t addr)
 {
 	const char	*hex;
-	int		result;
+	int			result;
 
 	hex = "0123456789abcdef";
 	result = 0;
-	if (addr >=16)
+	if (addr >= 16)
 	{
 		result = print_ptr_hex(addr / 16);
 		if (result == -1)
-			return(-1);
+			return (-1);
 	}
 	if (write(1, &hex[addr % 16], 1) <= 0)
-		return(-1);
-	return(result + 1);
+		return (-1);
+	return (result + 1);
 }
 
 int	print_ptr(void *p)
@@ -37,15 +37,15 @@ int	print_ptr(void *p)
 	int			count;
 
 	if (!p)
-		return(print_str("(nil)"));
+		return (print_str("(nil)"));
 	addr = (uintptr_t)p;
 	result = print_str("0x");
 	if (result == -1)
-		return(-1);
+		return (-1);
 	count = result;
 	result = print_ptr_hex(addr);
 	if (result == -1)
-		return(-1);
+		return (-1);
 	count += result;
 	return (count);
 }

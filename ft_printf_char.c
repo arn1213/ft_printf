@@ -6,7 +6,7 @@
 /*   By: arendo <arendo@student.42tokyo.jp>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 10:39:28 by arendo            #+#    #+#             */
-/*   Updated: 2026/10/20 11:53:33 by arendo           ###   ########.fr       */
+/*   Updated: 2026/10/20 18:05:23 by arendo           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	print_char(int c)
 
 	ch = (unsigned char)c;
 	count = write(1, &ch, 1);
-	return(count);
+	return (count);
 }
 
 int	print_str(const char *str)
@@ -33,14 +33,14 @@ int	print_str(const char *str)
 	len = ft_strlen(str);
 	remaining = len;
 	if (len > INT_MAX)
-		return(-1);
-	while(remaining)
+		return (-1);
+	while (remaining)
 	{
 		count = write(1, str, remaining);
 		if (count <= 0)
-			return(-1);
+			return (-1);
 		str += count;
 		remaining -= (size_t)count;
 	}
-	return(len);
+	return (len);
 }
